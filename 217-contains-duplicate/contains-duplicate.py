@@ -1,10 +1,10 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-        # sorting and adjacent 
+        #hash set (optimal)
 
-        p= sorted(nums)
-
-        for i in range(1,len(p)):
-            if p[i]==p[i-1]:
+        seen=set()
+        for x in nums:
+            if x in seen:
                 return True 
-        return False
+            seen.add(x)
+        return False 
