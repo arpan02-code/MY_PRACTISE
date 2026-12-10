@@ -1,7 +1,18 @@
-from collections import Counter
-
-
 class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        
+        count={}
 
-  def isAnagram(self, s: str, t: str) -> bool:
-    return Counter(s) == Counter(t)
+        for i in range(len(s)):
+            count[s[i]]=count.get(s[i],0) + 1
+            count[t[i]]= count.get(t[i],0)-1
+
+        # check if the values get to 0 
+
+        for value in count.values():
+            if value !=0:
+                return False
+        
+        return True
